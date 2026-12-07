@@ -1,6 +1,6 @@
 # GeminiOS Official Package Repository (`gem`)
 
-**Official package manifest repository for GeminiOS 1.0 ("Spark")**
+**Official package manifest repository for GeminiOS 2.0.0 ("Aurora")**
 
 Этот репозиторий содержит манифесты пакетов для нативного пакетного менеджера `gem` операционной системы GeminiOS.
 
@@ -14,17 +14,23 @@
 
 | Пакет | Версия | Описание |
 |---|---|---|
-| `geminios-core` | 1.0.0 | Системный брендинг GeminiOS, оптимизации ядра (sysctl) и базовая структура ФС |
-| `geminid` | 1.0.0 | Системный демон AI с поддержкой Gemini API, авто-фоллбэком на локальную Gemma и Agent Mode |
-| `gemini-cli` | 1.0.0 | Консольный ассистент (`gemini`, `ask`), утилита диагностики `gemini-doctor` и шелл-хуки |
-| `gemini-overlay` | 1.0.0 | Material Design 3 Spotlight / AI Agent оверлей (Super+G) и интеграция с Dolphin |
-| `gemini-oobe` | 1.0.0 | Интерактивный мастер первого запуска Material Design 3 |
-| `geminios-plasma-m3` | 1.0.0 | Тема оформления KDE Plasma 6 в стиле Google Material Design 3 Dark, обои и виджеты |
-| `geminios-plymouth` | 1.0.0 | OLED Dark Plymouth экран загрузки |
-| `geminios-sddm` | 1.0.0 | Material Design 3 Dark экран входа SDDM на QML |
-| `ollama-gemma` | 1.0.0 | Хелпер локальной модели Gemma AI через Ollama под управлением hwcheck |
+| `geminios-core` | 2.0.0 | Менеджер gem, оформление GRUB и настройки системы |
+| `geminid` | 2.0.0 | Пользовательский сервис ИИ с поддержкой Gemini API, авто-фоллбэком на локальную Gemma и Agent Mode |
+| `gemini-cli` | 2.0.0 | Консольный ассистент (`gemini`, `ask`), утилита диагностики `gemini-doctor` и шелл-хуки |
+| `gemini-overlay` | 2.0.0 | Material Design 3 Spotlight / AI Agent оверлей (Super+G) и интеграция с Dolphin |
+| `gemini-oobe` | 2.0.0 | Центр GeminiOS и мастер настройки |
+| `geminios-plasma-m3` | 2.0.0 | Тема оформления KDE Plasma 6 в стиле Google Material Design 3 Dark, обои и виджеты |
+| `geminios-plymouth` | 2.0.0 | OLED Dark Plymouth экран загрузки |
+| `geminios-sddm` | 2.0.0 | Material Design 3 Dark экран входа SDDM на QML |
+| `ollama-gemma` | 2.0.0 | Хелпер локальной модели Gemma AI через Ollama под управлением hwcheck |
 
-## Использование в GeminiOS
+## Использование в GeminiOS 2.x
+
+[Скачать девять архивов и SHA-256](https://github.com/pon4ikisdonut/geminios-repo/releases/tag/v2.0.0) · [Скачать ISO Aurora](https://github.com/pon4ikisdonut/GeminiOS/releases/tag/v2.0.0)
+
+Ветка `2.x` предназначена для Aurora. Для Spark 1.x сохранена ветка `main`. Установка этих пакетов поверх Spark не переносит настройки и системные службы. Для перехода с 1.x сохраните данные и выполните чистую установку.
+
+В первоначальном ISO 2.0.0 указан старый канал `main`. В установленной Aurora откройте `sudoedit /etc/gem/gem.conf`, найдите раздел `[repo.geminios-main]` и обновите в нём значения `branch`, `base_url` и `index_url` по образцу ниже. Сохраните файл, выполните `sudo gem update`, затем `gem system check`. Все девять компонентов уже входят в ISO.
 
 Конфигурация в `/etc/gem/gem.conf`:
 
@@ -34,9 +40,9 @@ enabled = true
 type = "github-manifest"
 owner = "pon4ikisdonut"
 repo = "geminios-repo"
-branch = "main"
-base_url = "https://raw.githubusercontent.com/pon4ikisdonut/geminios-repo/main"
-index_url = "https://raw.githubusercontent.com/pon4ikisdonut/geminios-repo/main/index.json"
+branch = "2.x"
+base_url = "https://raw.githubusercontent.com/pon4ikisdonut/geminios-repo/2.x"
+index_url = "https://raw.githubusercontent.com/pon4ikisdonut/geminios-repo/2.x/index.json"
 ```
 
 Команды управления:
@@ -54,5 +60,5 @@ sudo gem install gemini-cli
 # Установка из Arch Linux / AUR через мост
 sudo gem repo enable arch
 sudo gem repo enable aur
-sudo gem install arch:neofetch aur:visual-studio-code-bin
+sudo gem install arch:fastfetch aur:visual-studio-code-bin
 ```
