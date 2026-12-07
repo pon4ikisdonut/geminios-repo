@@ -1,6 +1,10 @@
 # GeminiOS Official Package Repository (`gem`)
 
-**Official package manifest repository for GeminiOS 1.0 ("Spark")**
+**[GeminiOS 2.0.0 Aurora · Скачать пакеты](https://github.com/pon4ikisdonut/geminios-repo/releases/tag/v2.0.0)** · [Настроить gem для Aurora](https://github.com/pon4ikisdonut/geminios-repo/tree/2.x#использование-в-geminios-2x)
+
+Ветка `main` обслуживает GeminiOS 1.x Spark. Для GeminiOS 2.x используется [отдельная ветка с индексом и манифестами](https://github.com/pon4ikisdonut/geminios-repo/tree/2.x). Пакеты Aurora не предназначены для обновления Spark до 2.x.
+
+## GeminiOS 1.x Spark
 
 Этот репозиторий содержит манифесты пакетов для нативного пакетного менеджера `gem` операционной системы GeminiOS.
 
